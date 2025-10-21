@@ -133,7 +133,7 @@ def urldecode(query):
                  "in the string: '%s'. "
                  "Please ensure the request/response body is "
                  "x-www-form-urlencoded.")
-        raise ValueError(error % (set(query) - urlencoded, query))
+        raise ValueError((set(query) - urlencoded, query) % error)
 
     # Check for correctly hex encoded values using a regular expression
     # All encoded values begin with % followed by two hex characters
